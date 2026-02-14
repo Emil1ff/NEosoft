@@ -1,0 +1,427 @@
+/* Smooth Scroll Behavior */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+/* Custom Scrollbar Design */
+/* Webkit browsers (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(111, 148, 241, 0.6);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  transition: background 0.3s ease;
+}
+
+/* Scrollbar hover removed - using animations instead */
+
+::-webkit-scrollbar-corner {
+  background: var(--neutral-background-weak, rgba(0, 0, 0, 0.1));
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(111, 148, 241, 0.6) rgba(0, 0, 0, 0.05);
+}
+
+/* Dark mode scrollbar adjustments */
+[data-theme="dark"] ::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: rgba(141, 179, 255, 0.7);
+  background-clip: padding-box;
+}
+
+/* Dark mode scrollbar hover removed */
+
+[data-theme="dark"] * {
+  scrollbar-color: rgba(141, 179, 255, 0.7) rgba(255, 255, 255, 0.05);
+}
+
+/* Scroll Progress Indicator */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 4px;
+  background: linear-gradient(90deg, #6f94f1, #ff6b6b);
+  z-index: 10000;
+  transition: width 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(111, 148, 241, 0.4);
+  pointer-events: none;
+}
+
+[data-theme="dark"] .scroll-progress {
+  background: linear-gradient(90deg, #8db3ff, #ff8787);
+  box-shadow: 0 2px 8px rgba(141, 179, 255, 0.5);
+}
+
+/* Enhanced Scroll Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-60px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(60px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.85) rotate(-2deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes loadingPulse {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.02);
+  }
+}
+
+.scroll-fade-in {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.scroll-slide-left {
+  animation: slideInLeft 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.scroll-slide-right {
+  animation: slideInRight 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.scroll-scale-in {
+  animation: scaleIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.scroll-fade {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+.loading-animation {
+  animation: loadingPulse 2s ease-in-out infinite;
+}
+
+/* Scroll-based Background Color Change */
+:root {
+  --scroll-progress: 0;
+}
+
+.scroll-background-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(111, 148, 241, calc(var(--scroll-progress) * 0.003)) 0%,
+    rgba(255, 107, 107, calc(var(--scroll-progress) * 0.002)) 50%,
+    rgba(111, 148, 241, calc(var(--scroll-progress) * 0.001)) 100%
+  );
+  transition: background 0.2s ease-out;
+  opacity: 1;
+}
+
+[data-theme="dark"] .scroll-background-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(141, 179, 255, calc(var(--scroll-progress) * 0.004)) 0%,
+    rgba(255, 135, 135, calc(var(--scroll-progress) * 0.003)) 50%,
+    rgba(141, 179, 255, calc(var(--scroll-progress) * 0.002)) 100%
+  );
+}
+
+/* Body background color change on scroll */
+body {
+  transition: background-color 0.3s ease-out;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(111, 148, 241, calc(var(--scroll-progress) * 0.003)) 0%,
+    rgba(255, 107, 107, calc(var(--scroll-progress) * 0.002)) 50%,
+    rgba(111, 148, 241, calc(var(--scroll-progress) * 0.001)) 100%
+  );
+  transition: background 0.2s ease-out;
+  opacity: 0.6;
+}
+
+[data-theme="dark"] body::before {
+  background: linear-gradient(
+    180deg,
+    rgba(141, 179, 255, calc(var(--scroll-progress) * 0.004)) 0%,
+    rgba(255, 135, 135, calc(var(--scroll-progress) * 0.003)) 50%,
+    rgba(141, 179, 255, calc(var(--scroll-progress) * 0.002)) 100%
+  );
+  opacity: 0.4;
+}
+
+/* Smooth transitions for interactive elements - NO HOVER */
+button, a, [role="button"] {
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
+}
+
+/* Remove hover effects */
+button:hover, a:hover, [role="button"]:hover {
+  transform: none;
+}
+
+/* Enhanced focus states */
+button:focus-visible, a:focus-visible {
+  outline: 2px solid var(--brand-background-strong, #6f94f1);
+  outline-offset: 2px;
+}
+
+/* Better spacing for sections */
+section, [role="region"] {
+  scroll-margin-top: 100px;
+}
+
+/* Parallax effect for background elements */
+.parallax-slow {
+  transition: transform 0.1s ease-out;
+}
+
+/* Smooth scroll snap (optional) */
+.scroll-snap {
+  scroll-snap-type: y proximity;
+}
+
+.scroll-snap-item {
+  scroll-snap-align: start;
+}
+
+/* Services Cards - Equal Height */
+.services-cards-row {
+  display: flex;
+  align-items: stretch;
+}
+
+.services-cards-row > * {
+  display: flex;
+  flex: 1;
+  min-width: 0; /* Prevent flex items from overflowing */
+}
+
+.services-cards-row > * > div {
+  display: flex;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 100%;
+  width: 100%;
+  flex: 1;
+}
+
+/* Equal Height Cards - General (Why Choose Us, Process, Testimonials) */
+.equal-height-cards-row {
+  display: flex;
+  align-items: stretch;
+}
+
+.equal-height-cards-row > * {
+  display: flex;
+  flex: 1;
+  min-width: 0; /* Prevent flex items from overflowing */
+}
+
+.equal-height-cards-row > * > div {
+  display: flex;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+}
+
+.equal-height-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 100%;
+  width: 100%;
+  flex: 1;
+}
+
+/* Textarea Styling to Match Once UI Input */
+textarea {
+  width: 100%;
+  padding: var(--static-space-12);
+  border-radius: var(--static-radius-m);
+  border: 1px solid var(--neutral-border-weak, rgba(0, 0, 0, 0.1));
+  background-color: var(--page-background, #fff);
+  color: var(--neutral-foreground-strong, #000);
+  font-size: var(--static-font-size-m);
+  font-family: var(--font-body);
+  resize: vertical;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: var(--brand-border-strong, #6f94f1);
+  box-shadow: 0 0 0 3px var(--brand-alpha-weak, rgba(111, 148, 241, 0.1));
+}
+
+textarea::placeholder {
+  color: var(--neutral-foreground-weak, rgba(0, 0, 0, 0.5));
+}
+
+[data-theme="dark"] textarea {
+  background-color: var(--page-background, #1a1a1a);
+  color: var(--neutral-foreground-strong, #fff);
+  border-color: var(--neutral-border-weak, rgba(255, 255, 255, 0.1));
+}
+
+[data-theme="dark"] textarea:focus {
+  border-color: var(--brand-border-strong, #8db3ff);
+  box-shadow: 0 0 0 3px var(--brand-alpha-weak, rgba(141, 179, 255, 0.1));
+}
+
+[data-theme="dark"] textarea::placeholder {
+  color: var(--neutral-foreground-weak, rgba(255, 255, 255, 0.5));
+}
+
+/* :root {
+  /*
+  /* Override default variables here */
+  /*
+  --font-size-display-multiplier:   1;
+  --font-size-heading-multiplier:   1;
+  --font-size-body-multiplier:      1;
+  --font-size-label-multiplier:     1;
+
+  --line-height-display-multiplier: 1;
+  --line-height-heading-multiplier: 1;
+  --line-height-body-multiplier:    1;
+  --line-height-label-multiplier:   1;
+
+  --default-border:        var(--neutral-border-medium);
+
+  /*
+  /* Example setup for custom colors */
+  /* Generate at: https://once-ui.com/customize */
+  /*
+  --scheme-brand-100: #08002f;
+  --scheme-brand-200:  #04025c;
+  --scheme-brand-300:  #1f398e;
+  --scheme-brand-400:  #3856ae;
+  --scheme-brand-500:  #5071cc;
+  --scheme-brand-600:  #6f94f1;
+  --scheme-brand-700:  #8db3ff;
+  --scheme-brand-800:  #b2dbff;
+  --scheme-brand-900:  #bfe8ff;
+  --scheme-brand-1000: #ccf6ff;
+  --scheme-brand-1100: #d2fcff;
+  --scheme-brand-1200: #d2fcff;
+  --scheme-brand-600-10: rgba(111,148,241,0.1);
+  --scheme-brand-600-30: rgba(111,148,241,0.3);
+  --scheme-brand-600-50: rgba(111,148,241,0.5);
+
+  --scheme-accent-100:  #030b10;
+  --scheme-accent-200:  #0d181d;
+  --scheme-accent-300:  #364248;
+  --scheme-accent-400:  #505d64;
+  --scheme-accent-500:  #69777e;
+  --scheme-accent-600:  #8a989f;
+  --scheme-accent-700:  #a8b7bf;
+  --scheme-accent-800:  #c8d7df;
+  --scheme-accent-900:  #d5e4ec;
+  --scheme-accent-1000: #e2f1f9;
+  --scheme-accent-1100: #e9f8ff;
+  --scheme-accent-1200: #efffff;
+  --scheme-accent-600-10: rgba(138,152,159,0.1);
+  --scheme-accent-600-30: rgba(138,152,159,0.3);
+  --scheme-accent-600-50: rgba(138,152,159,0.5);
+
+  --scheme-neutral-100:  #020b10;
+  --scheme-neutral-200:  #0b181d;
+  --scheme-neutral-300:  #344248;
+  --scheme-neutral-400:  #4f5d64;
+  --scheme-neutral-500:  #68777e;
+  --scheme-neutral-600:  #89989f;
+  --scheme-neutral-700:  #a7b7be;
+  --scheme-neutral-800:  #c7d7df;
+  --scheme-neutral-900:  #d4e4ec;
+  --scheme-neutral-1000: #e1f2f9;
+  --scheme-neutral-1100: #e7f8ff;
+  --scheme-neutral-1200: #eeffff;
+  --scheme-neutral-600-10: rgba(137,152,159,0.1);
+  --scheme-neutral-600-30: rgba(137,152,159,0.3);
+  --scheme-neutral-600-50: rgba(137,152,159,0.5);
+  /*
+}*/

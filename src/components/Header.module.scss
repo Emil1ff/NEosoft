@@ -1,0 +1,187 @@
+@use "./breakpoints.scss" as breakpoints;
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    pointer-events: none;
+    
+    > * {
+        pointer-events: auto;
+    }
+}
+
+.headerNav {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+    white-space: nowrap;
+    min-width: fit-content;
+    
+    &::-webkit-scrollbar {
+        display: none; /* Chrome, Safari, Opera */
+    }
+}
+
+.desktopNav {
+    display: none;
+    
+    @media (min-width: calc(breakpoints.$s + 1px)) {
+        display: flex;
+    }
+}
+
+.mobileNav {
+    display: flex;
+    gap: var(--static-space-2);
+    align-items: center;
+    justify-content: center;
+    
+    @media (min-width: calc(breakpoints.$s + 1px)) {
+        display: none !important;
+    }
+    
+    // Ensure buttons have same height as hamburger
+    button {
+        height: 40px;
+        min-height: 40px;
+        width: 40px;
+        min-width: 40px;
+    }
+}
+
+.mobileHamburgerButton {
+    display: none;
+    
+    @media (max-width: breakpoints.$s) {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        left: 50%;
+        transform: translateX(calc(-50% + 100px)); // Center + offset for menu items (3 buttons ~90px + gaps)
+        top: calc(var(--static-space-8) + 2px); // Match header top + padding
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--page-background, #fff);
+        border: 1px solid var(--neutral-border-weak, rgba(0, 0, 0, 0.1));
+        color: var(--neutral-foreground-strong, #000);
+        cursor: pointer;
+        transition: all 0.2s ease;
+        padding: 0;
+        margin: 0;
+        z-index: 100001 !important;
+        pointer-events: auto !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        
+        &:hover {
+            background: var(--neutral-background-weak, rgba(0, 0, 0, 0.05));
+            transform: translateX(calc(-50% + 100px)) scale(1.05);
+        }
+        
+        &:active {
+            transform: translateX(calc(-50% + 100px)) scale(0.95);
+        }
+        
+        svg {
+            width: 20px;
+            height: 20px;
+        }
+    }
+}
+
+[data-theme="dark"] .mobileHamburgerButton {
+    background: var(--page-background, #1a1a1a);
+    border-color: var(--neutral-border-weak, rgba(255, 255, 255, 0.1));
+    color: var(--neutral-foreground-strong, #fff);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    
+    &:hover {
+        background: var(--neutral-background-weak, rgba(255, 255, 255, 0.05));
+    }
+}
+
+.hamburgerButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--neutral-background-weak, rgba(0, 0, 0, 0.05));
+    border: 1px solid var(--neutral-border-weak, rgba(0, 0, 0, 0.1));
+    color: var(--neutral-foreground-strong, #000);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 0;
+    margin: 0;
+    
+    &:hover {
+        background: var(--neutral-background-medium, rgba(0, 0, 0, 0.1));
+        transform: scale(1.05);
+    }
+    
+    &:active {
+        transform: scale(0.95);
+    }
+    
+    svg {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+[data-theme="dark"] .hamburgerButton {
+    background: var(--neutral-background-weak, rgba(255, 255, 255, 0.05));
+    border-color: var(--neutral-border-weak, rgba(255, 255, 255, 0.1));
+    color: var(--neutral-foreground-strong, #fff);
+    
+    &:hover {
+        background: var(--neutral-background-medium, rgba(255, 255, 255, 0.1));
+    }
+}
+
+@media (max-width: breakpoints.$s) {
+    .headerNav {
+        gap: var(--static-space-2) !important;
+    }
+}
+
+.position {
+    top: var(--static-space-16);
+    left: 0;
+    right: 0;
+    max-width: 100%;
+    width: 100%;
+}
+
+@media (max-width: breakpoints.$s) {
+    .position {
+        top: var(--static-space-8);
+        padding: var(--static-space-4) var(--static-space-8) !important;
+    }
+    
+    .headerNav {
+        gap: var(--static-space-1) !important;
+    }
+}
+
+@media (min-width: calc(breakpoints.$s + 1px)) and (max-width: breakpoints.$m) {
+    .position {
+        top: var(--static-space-12);
+        padding: var(--static-space-6) var(--static-space-10) !important;
+    }
+}
+
+@media (min-width: calc(breakpoints.$m + 1px)) {
+    .position {
+        top: var(--static-space-16);
+        padding: var(--static-space-8) !important;
+    }
+}
