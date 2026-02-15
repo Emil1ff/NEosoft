@@ -109,7 +109,7 @@ export default async function RootLayout({
           suppressHydrationWarning
           background="page"
           fillWidth
-          style={{ minHeight: "100vh", position: "relative" }}
+          style={{ minHeight: "100vh", position: "relative", overflowX: "hidden", width: "100%", maxWidth: "100vw" }}
           margin="0"
           padding="0"
           horizontal="center"

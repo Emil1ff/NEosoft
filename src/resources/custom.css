@@ -1,7 +1,43 @@
+/* Responsive Width Variables */
+:root {
+  --responsive-width-xs: 24rem;     /* 384px */
+  --responsive-width-s: 36rem;      /* 576px */
+  --responsive-width-m: 100rem;      /* 896px */
+  --responsive-width-l: 72rem;      /* 1152px */
+  --responsive-width-xl: 88rem;     /* 1408px */
+  --responsive-width-2xl: 104rem;   /* 1664px */
+  --responsive-width-3xl: 120rem;   /* 1920px */
+  --responsive-width-4xl: 136rem;   /* 2176px */
+  --responsive-width-5xl: 152rem;   /* 2432px */
+  --responsive-width-6xl: 168rem;    /* 2688px */
+  --responsive-width-7xl: 184rem;   /* 2944px */
+  --responsive-width-8xl: 200rem;   /* 3200px */
+  --responsive-width-9xl: 216rem;   /* 3456px */
+  --responsive-width-10xl: 232rem;  /* 3712px */
+  --responsive-width-11xl: 248rem;  /* 3968px */
+  --responsive-width-12xl: 264rem;  /* 4224px */
+  --responsive-width-13xl: 280rem;   /* 4480px */
+  --responsive-width-14xl: 296rem;   /* 4736px */
+  --responsive-width-15xl: 312rem;  /* 4992px */
+  --responsive-width-16xl: 328rem;  /* 5248px */
+  --responsive-width-17xl: 344rem;  /* 5504px */
+  --responsive-width-18xl: 360rem;  /* 5760px */
+  --responsive-width-19xl: 376rem;  /* 6016px */
+  --responsive-width-20xl: 392rem;  /* 6272px */
+}
+
 /* Smooth Scroll Behavior */
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100vw;
 }
 
 /* Custom Scrollbar Design */
@@ -247,6 +283,26 @@ section, [role="region"] {
   scroll-margin-top: 100px;
 }
 
+/* Prevent page overflow */
+body > div[data-theme] {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+/* Ensure all columns respect container width */
+[class*="Column"] {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+/* Ensure all rows respect container width */
+[class*="Row"] {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
 /* Parallax effect for background elements */
 .parallax-slow {
   transition: transform 0.1s ease-out;
@@ -265,12 +321,17 @@ section, [role="region"] {
 .services-cards-row {
   display: flex;
   align-items: stretch;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .services-cards-row > * {
   display: flex;
   flex: 1;
   min-width: 0; /* Prevent flex items from overflowing */
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .services-cards-row > * > div {
@@ -278,6 +339,8 @@ section, [role="region"] {
   flex: 1;
   width: 100%;
   min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .service-card {
@@ -286,19 +349,27 @@ section, [role="region"] {
   height: 100%;
   min-height: 100%;
   width: 100%;
+  max-width: 100%;
   flex: 1;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 /* Equal Height Cards - General (Why Choose Us, Process, Testimonials) */
 .equal-height-cards-row {
   display: flex;
   align-items: stretch;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .equal-height-cards-row > * {
   display: flex;
   flex: 1;
   min-width: 0; /* Prevent flex items from overflowing */
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .equal-height-cards-row > * > div {
@@ -306,6 +377,8 @@ section, [role="region"] {
   flex: 1;
   width: 100%;
   min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .equal-height-card {
@@ -314,7 +387,10 @@ section, [role="region"] {
   height: 100%;
   min-height: 100%;
   width: 100%;
+  max-width: 100%;
   flex: 1;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 /* Textarea Styling to Match Once UI Input */

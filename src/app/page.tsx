@@ -28,7 +28,7 @@ export async function generateMetadata() {
 
 export default function Home() {
   return (
-    <Column maxWidth="m" gap="l" paddingY="l" horizontal="center">
+    <Column maxWidth="m" gap="xl" paddingY="xl" paddingX="l" horizontal="center" fillWidth>
       <Schema
         as="webPage"
         baseURL={baseURL}
@@ -118,9 +118,9 @@ export default function Home() {
 
       {/* Services Preview */}
       <ScrollReveal direction="up" distance={30} delay={0}>
-        <Column fillWidth gap="m" marginBottom="l">
+        <Column fillWidth gap="l" marginBottom="xl">
           <ScrollReveal direction="fade" delay={100}>
-            <Column fillWidth horizontal="center" gap="s" marginBottom="l">
+            <Column fillWidth horizontal="center" gap="s" marginBottom="xl">
               <Heading as="h2" variant="display-strong-s" align="center">
                 Our Services
               </Heading>
@@ -131,7 +131,7 @@ export default function Home() {
           </ScrollReveal>
           <Row fillWidth gap="m" wrap s={{ direction: "column", gap: "m" }} className="services-cards-row">
             <ScrollReveal direction="up" distance={30} delay={0}>
-              <Column flex={1} padding="l" border="neutral-alpha-weak" radius="m" gap="m" minWidth={240} className="service-card">
+              <Column flex={1} padding="l" border="neutral-alpha-weak" radius="m" gap="m" minWidth={240} style={{ minWidth: "240px", maxWidth: "100%" }} className="service-card">
                 <Row gap="m" vertical="center" marginBottom="s">
                   <Icon name="globe" size="m" onBackground="brand-weak" />
                   <Heading as="h3" variant="heading-strong-m">Business Websites</Heading>
@@ -142,7 +142,7 @@ export default function Home() {
               </Column>
             </ScrollReveal>
             <ScrollReveal direction="up" distance={30} delay={100}>
-              <Column flex={1} padding="l" border="neutral-alpha-weak" radius="m" gap="m" minWidth={240} className="service-card">
+              <Column flex={1} padding="l" border="neutral-alpha-weak" radius="m" gap="m" minWidth={240} style={{ minWidth: "240px", maxWidth: "100%" }} className="service-card">
                 <Row gap="m" vertical="center" marginBottom="s">
                   <Icon name="grid" size="m" onBackground="brand-weak" />
                   <Heading as="h3" variant="heading-strong-m">E-commerce Platforms</Heading>
@@ -153,7 +153,7 @@ export default function Home() {
               </Column>
             </ScrollReveal>
             <ScrollReveal direction="up" distance={30} delay={200}>
-              <Column flex={1} padding="l" border="neutral-alpha-weak" radius="m" gap="m" minWidth={240} className="service-card">
+              <Column flex={1} padding="l" border="neutral-alpha-weak" radius="m" gap="m" minWidth={240} style={{ minWidth: "240px", maxWidth: "100%" }} className="service-card">
                 <Row gap="m" vertical="center" marginBottom="s">
                   <Icon name="calendar" size="m" onBackground="brand-weak" />
                   <Heading as="h3" variant="heading-strong-m">Booking Systems</Heading>
@@ -164,7 +164,7 @@ export default function Home() {
               </Column>
             </ScrollReveal>
             <ScrollReveal direction="up" distance={30} delay={300}>
-              <Column flex={1} padding="l" border="neutral-alpha-weak" radius="m" gap="m" minWidth={240} className="service-card">
+              <Column flex={1} padding="l" border="neutral-alpha-weak" radius="m" gap="m" minWidth={240} style={{ minWidth: "240px", maxWidth: "100%" }} className="service-card">
                 <Row gap="m" vertical="center" marginBottom="s">
                   <Icon name="rocket" size="m" onBackground="brand-weak" />
                   <Heading as="h3" variant="heading-strong-m">Mobile Apps</Heading>
@@ -187,9 +187,9 @@ export default function Home() {
 
       {/* Why Choose Us */}
       <ScrollReveal direction="up" distance={40} delay={0}>
-        <Column fillWidth gap="m" marginBottom="l">
+        <Column fillWidth gap="l" marginBottom="xl">
           <ScrollReveal direction="fade" delay={100}>
-            <Column fillWidth horizontal="center" gap="s" marginBottom="l">
+            <Column fillWidth horizontal="center" gap="s" marginBottom="xl">
               <Heading as="h2" variant="display-strong-s" align="center">
                 Why Choose NEsoft
               </Heading>
@@ -199,8 +199,8 @@ export default function Home() {
             </Column>
           </ScrollReveal>
           <Row fillWidth gap="m" wrap s={{ direction: "column", gap: "m" }} className="equal-height-cards-row">
-            <ScrollReveal direction="left" distance={30} delay={0}>
-              <Column flex={1} gap="m" minWidth={220} padding="l" border="neutral-alpha-weak" radius="m" className="equal-height-card">
+            <ScrollReveal direction="up" distance={30} delay={0}>
+              <Column flex={1} gap="m" minWidth={220} padding="l" border="neutral-alpha-weak" radius="m" style={{ minWidth: "220px", maxWidth: "100%" }} className="equal-height-card">
                 <Row gap="m" vertical="center" marginBottom="s">
                   <Icon name="rocket" size="m" onBackground="brand-weak" />
                   <Heading as="h3" variant="heading-strong-m">Performance Focus</Heading>
@@ -211,7 +211,7 @@ export default function Home() {
               </Column>
             </ScrollReveal>
             <ScrollReveal direction="up" distance={30} delay={150}>
-              <Column flex={1} gap="m" minWidth={220} padding="l" border="neutral-alpha-weak" radius="m" className="equal-height-card">
+              <Column flex={1} gap="m" minWidth={220} padding="l" border="neutral-alpha-weak" radius="m" style={{ minWidth: "220px", maxWidth: "100%" }} className="equal-height-card">
                 <Row gap="m" vertical="center" marginBottom="s">
                   <Icon name="document" size="m" onBackground="brand-weak" />
                   <Heading as="h3" variant="heading-strong-m">Modern Stack</Heading>
@@ -221,8 +221,8 @@ export default function Home() {
                 </Text>
               </Column>
             </ScrollReveal>
-            <ScrollReveal direction="right" distance={30} delay={300}>
-              <Column flex={1} gap="m" minWidth={220} padding="l" border="neutral-alpha-weak" radius="m" className="equal-height-card">
+            <ScrollReveal direction="up" distance={30} delay={300}>
+              <Column flex={1} gap="m" minWidth={220} padding="l" border="neutral-alpha-weak" radius="m" style={{ minWidth: "220px", maxWidth: "100%" }} className="equal-height-card">
                 <Row gap="m" vertical="center" marginBottom="s">
                   <Icon name="person" size="m" onBackground="brand-weak" />
                   <Heading as="h3" variant="heading-strong-m">User Experience</Heading>
@@ -238,9 +238,9 @@ export default function Home() {
 
       {/* Featured Projects */}
       <ScrollReveal direction="up" distance={50} delay={0}>
-        <Column fillWidth gap="m" marginBottom="l">
+        <Column fillWidth gap="l" marginBottom="xl">
           <ScrollReveal direction="fade" delay={100}>
-            <Column fillWidth horizontal="center" gap="s" marginBottom="l">
+            <Column fillWidth horizontal="center" gap="s" marginBottom="xl">
               <Heading as="h2" variant="display-strong-s" align="center">
                 Featured Projects
               </Heading>
@@ -264,9 +264,9 @@ export default function Home() {
 
       {/* Process Preview */}
       <ScrollReveal direction="up" distance={40} delay={0}>
-        <Column fillWidth gap="m" marginBottom="l">
+        <Column fillWidth gap="l" marginBottom="xl">
           <ScrollReveal direction="fade" delay={100}>
-            <Column fillWidth horizontal="center" gap="s" marginBottom="l">
+            <Column fillWidth horizontal="center" gap="s" marginBottom="xl">
               <Heading as="h2" variant="display-strong-s" align="center">
                 Our Process
               </Heading>
@@ -278,7 +278,7 @@ export default function Home() {
           <Row fillWidth gap="m" wrap s={{ direction: "column", gap: "m" }} className="equal-height-cards-row">
             {["Discovery", "Planning", "Design", "Development", "Testing", "Launch"].map((step, index) => (
               <ScrollReveal key={step} direction="up" distance={30} delay={index * 100}>
-                <Column flex={1} padding="l" border="neutral-alpha-weak" radius="m" gap="m" minWidth={140} horizontal="center" className="equal-height-card">
+                <Column flex={1} padding="l" border="neutral-alpha-weak" radius="m" gap="m" minWidth={140} horizontal="center" style={{ minWidth: "140px", maxWidth: "100%" }} className="equal-height-card">
                   <Column padding="m" background="brand-alpha-weak" radius="full" marginBottom="s">
                     <Text variant="heading-strong-l" onBackground="brand-strong">{index + 1}</Text>
                   </Column>
@@ -299,9 +299,9 @@ export default function Home() {
 
       {/* Tech Stack */}
       <ScrollReveal direction="up" distance={40} delay={0}>
-        <Column fillWidth gap="m" marginBottom="l">
+        <Column fillWidth gap="l" marginBottom="xl">
           <ScrollReveal direction="fade" delay={100}>
-            <Column fillWidth horizontal="center" gap="s" marginBottom="l">
+            <Column fillWidth horizontal="center" gap="s" marginBottom="xl">
               <Heading as="h2" variant="display-strong-s" align="center">
                 Technologies We Use
               </Heading>
@@ -335,9 +335,9 @@ export default function Home() {
 
       {/* Testimonials Preview */}
       <ScrollReveal direction="up" distance={40} delay={0}>
-        <Column fillWidth gap="l" marginBottom="l" paddingY="l" background="surface" radius="l" padding="l">
+        <Column fillWidth gap="l" marginBottom="xl" paddingY="xl" background="surface" radius="l" padding="xl">
           <ScrollReveal direction="fade" delay={100}>
-            <Column fillWidth horizontal="center" gap="s" marginBottom="m">
+            <Column fillWidth horizontal="center" gap="s" marginBottom="xl">
               <Heading as="h2" variant="display-strong-s" align="center">
                 What Our Clients Say
               </Heading>
@@ -346,9 +346,9 @@ export default function Home() {
               </Text>
             </Column>
           </ScrollReveal>
-          <Row fillWidth gap="l" wrap s={{ direction: "column" }} className="equal-height-cards-row">
-            <ScrollReveal direction="left" distance={30} delay={0}>
-              <Column flex={1} padding="xl" border="neutral-alpha-medium" radius="l" gap="m" minWidth={280} background="page" className="equal-height-card">
+          <Row fillWidth gap="l" wrap s={{ direction: "column", gap: "m" }} className="equal-height-cards-row">
+            <ScrollReveal direction="up" distance={30} delay={0}>
+              <Column flex={1} padding="xl" border="neutral-alpha-medium" radius="l" gap="m" minWidth={280} background="page" style={{ minWidth: "280px", maxWidth: "100%" }} className="equal-height-card">
                 <Row gap="m" vertical="center" marginBottom="m">
                   <Icon name="book" size="l" onBackground="brand-weak" />
                   <Text variant="body-default-l" onBackground="neutral-weak" style={{ fontStyle: "italic" }}>
@@ -358,8 +358,8 @@ export default function Home() {
                 <Text variant="body-strong-s" onBackground="brand-weak">— Restaurant Owner</Text>
               </Column>
             </ScrollReveal>
-            <ScrollReveal direction="right" distance={30} delay={200}>
-              <Column flex={1} padding="xl" border="neutral-alpha-medium" radius="l" gap="m" minWidth={280} background="page" className="equal-height-card">
+            <ScrollReveal direction="up" distance={30} delay={200}>
+              <Column flex={1} padding="xl" border="neutral-alpha-medium" radius="l" gap="m" minWidth={280} background="page" style={{ minWidth: "280px", maxWidth: "100%" }} className="equal-height-card">
                 <Row gap="m" vertical="center" marginBottom="m">
                   <Icon name="book" size="l" onBackground="brand-weak" />
                   <Text variant="body-default-l" onBackground="neutral-weak" style={{ fontStyle: "italic" }}>
@@ -382,9 +382,9 @@ export default function Home() {
 
       {/* Statistics Section */}
       <ScrollReveal direction="up" distance={40} delay={0}>
-        <Column fillWidth gap="m" marginBottom="l" paddingY="xl" background="surface" radius="l" padding="l">
+        <Column fillWidth gap="l" marginBottom="xl" paddingY="xl" background="surface" radius="l" padding="xl">
           <ScrollReveal direction="fade" delay={100}>
-            <Column fillWidth horizontal="center" gap="s" marginBottom="l">
+            <Column fillWidth horizontal="center" gap="s" marginBottom="xl">
               <Heading as="h2" variant="display-strong-s" align="center">
                 Our Impact
               </Heading>
@@ -401,7 +401,7 @@ export default function Home() {
               { number: "100%", label: "Client Satisfaction" },
             ].map((stat, index) => (
               <ScrollReveal key={stat.label} direction="up" distance={30} delay={index * 100}>
-                <Column horizontal="center" align="center" gap="s" padding="l" minWidth={180}>
+                <Column horizontal="center" align="center" gap="s" padding="l" minWidth={180} style={{ minWidth: "180px", maxWidth: "100%" }}>
                   <Heading variant="display-strong-l" onBackground="brand-weak">
                     {stat.number}
                   </Heading>
@@ -416,10 +416,10 @@ export default function Home() {
       </ScrollReveal>
 
       {/* Industries We Serve */}
-      <ScrollReveal direction="up" distance={40} delay={0}>
-        <Column fillWidth gap="m" marginBottom="l">
+      <ScrollReveal direction="up" distance={30} delay={0}>
+        <Column fillWidth gap="l" marginBottom="xl">
           <ScrollReveal direction="fade" delay={100}>
-            <Column fillWidth horizontal="center" gap="s" marginBottom="l">
+            <Column fillWidth horizontal="center" gap="s" marginBottom="xl">
               <Heading as="h2" variant="display-strong-s" align="center">
                 Industries We Serve
               </Heading>
@@ -428,36 +428,82 @@ export default function Home() {
               </Text>
             </Column>
           </ScrollReveal>
-          <Row fillWidth gap="m" wrap s={{ direction: "column", gap: "m" }} className="equal-height-cards-row">
-            {[
-              { name: "Restaurants & Food", icon: "globe", description: "Online ordering, reservations, and delivery platforms" },
-              { name: "Fitness & Wellness", icon: "rocket", description: "Booking systems, member management, and class scheduling" },
-              { name: "E-commerce & Retail", icon: "grid", description: "Online stores, inventory management, and payment solutions" },
-              { name: "Healthcare", icon: "person", description: "Appointment booking, patient management, and telemedicine" },
-              { name: "Education", icon: "document", description: "Learning platforms, course management, and student portals" },
-              { name: "Real Estate", icon: "book", description: "Property listings, virtual tours, and client management" },
-            ].map((industry, index) => (
-              <ScrollReveal key={industry.name} direction="up" distance={30} delay={index * 100}>
-                <Column flex={1} padding="l" border="neutral-alpha-weak" radius="m" gap="m" minWidth={200} className="equal-height-card">
-                  <Row gap="m" vertical="center" marginBottom="s">
-                    <Icon name={industry.icon as any} size="m" onBackground="brand-weak" />
-                    <Heading as="h3" variant="heading-strong-m">{industry.name}</Heading>
-            </Row>
-                  <Text onBackground="neutral-weak" variant="body-default-m">
-                    {industry.description}
-                  </Text>
-                </Column>
-              </ScrollReveal>
-            ))}
-            </Row>
+          <Row fillWidth gap="m" wrap s={{ direction: "column", gap: "m" }} className="services-cards-row">
+            <ScrollReveal direction="up" distance={30} delay={0}>
+              <Column flex={1} padding="l" border="neutral-alpha-weak" radius="m" gap="m" minWidth={240} style={{ minWidth: "240px", maxWidth: "100%" }} className="service-card">
+                <Row gap="m" vertical="center" marginBottom="s">
+                  <Icon name="globe" size="m" onBackground="brand-weak" />
+                  <Heading as="h3" variant="heading-strong-m">Restaurants & Food</Heading>
+                </Row>
+                <Text onBackground="neutral-weak" variant="body-default-m">
+                  Online ordering, reservations, and delivery platforms
+                </Text>
+              </Column>
+            </ScrollReveal>
+            <ScrollReveal direction="up" distance={30} delay={100}>
+              <Column flex={1} padding="l" border="neutral-alpha-weak" radius="m" gap="m" minWidth={240} style={{ minWidth: "240px", maxWidth: "100%" }} className="service-card">
+                <Row gap="m" vertical="center" marginBottom="s">
+                  <Icon name="rocket" size="m" onBackground="brand-weak" />
+                  <Heading as="h3" variant="heading-strong-m">Fitness & Wellness</Heading>
+                </Row>
+                <Text onBackground="neutral-weak" variant="body-default-m">
+                  Booking systems, member management, and class scheduling
+                </Text>
+              </Column>
+            </ScrollReveal>
+            <ScrollReveal direction="up" distance={30} delay={200}>
+              <Column flex={1} padding="l" border="neutral-alpha-weak" radius="m" gap="m" minWidth={240} style={{ minWidth: "240px", maxWidth: "100%" }} className="service-card">
+                <Row gap="m" vertical="center" marginBottom="s">
+                  <Icon name="grid" size="m" onBackground="brand-weak" />
+                  <Heading as="h3" variant="heading-strong-m">E-commerce & Retail</Heading>
+                </Row>
+                <Text onBackground="neutral-weak" variant="body-default-m">
+                  Online stores, inventory management, and payment solutions
+                </Text>
+              </Column>
+            </ScrollReveal>
+            <ScrollReveal direction="up" distance={30} delay={300}>
+              <Column flex={1} padding="l" border="neutral-alpha-weak" radius="m" gap="m" minWidth={240} style={{ minWidth: "240px", maxWidth: "100%" }} className="service-card">
+                <Row gap="m" vertical="center" marginBottom="s">
+                  <Icon name="person" size="m" onBackground="brand-weak" />
+                  <Heading as="h3" variant="heading-strong-m">Healthcare</Heading>
+                </Row>
+                <Text onBackground="neutral-weak" variant="body-default-m">
+                  Appointment booking, patient management, and telemedicine
+                </Text>
+              </Column>
+            </ScrollReveal>
+            <ScrollReveal direction="up" distance={30} delay={400}>
+              <Column flex={1} padding="l" border="neutral-alpha-weak" radius="m" gap="m" minWidth={240} style={{ minWidth: "240px", maxWidth: "100%" }} className="service-card">
+                <Row gap="m" vertical="center" marginBottom="s">
+                  <Icon name="document" size="m" onBackground="brand-weak" />
+                  <Heading as="h3" variant="heading-strong-m">Education</Heading>
+                </Row>
+                <Text onBackground="neutral-weak" variant="body-default-m">
+                  Learning platforms, course management, and student portals
+                </Text>
+              </Column>
+            </ScrollReveal>
+            <ScrollReveal direction="up" distance={30} delay={500}>
+              <Column flex={1} padding="l" border="neutral-alpha-weak" radius="m" gap="m" minWidth={240} style={{ minWidth: "240px", maxWidth: "100%" }} className="service-card">
+                <Row gap="m" vertical="center" marginBottom="s">
+                  <Icon name="home" size="m" onBackground="brand-weak" />
+                  <Heading as="h3" variant="heading-strong-m">Real Estate</Heading>
+                </Row>
+                <Text onBackground="neutral-weak" variant="body-default-m">
+                  Property listings, virtual tours, and client management
+                </Text>
+              </Column>
+            </ScrollReveal>
+          </Row>
         </Column>
       </ScrollReveal>
 
       {/* FAQ Section */}
       <ScrollReveal direction="up" distance={40} delay={0}>
-        <Column fillWidth gap="m" marginBottom="l" paddingY="l" background="surface" radius="l" padding="l">
+        <Column fillWidth gap="l" marginBottom="xl" paddingY="xl" background="surface" radius="l" padding="xl">
           <ScrollReveal direction="fade" delay={100}>
-            <Column fillWidth horizontal="center" gap="s" marginBottom="l">
+            <Column fillWidth horizontal="center" gap="s" marginBottom="xl">
               <Heading as="h2" variant="display-strong-s" align="center">
                 Frequently Asked Questions
               </Heading>
@@ -485,7 +531,7 @@ export default function Home() {
                 answer: "Absolutely! We can integrate with your current systems, APIs, and third-party services to create seamless workflows.",
               },
             ].map((faq, index) => (
-              <ScrollReveal key={index} direction="fade" delay={index * 100}>
+              <ScrollReveal key={faq.question} direction="fade" delay={index * 100}>
                 <Column padding="l" border="neutral-alpha-weak" radius="m" gap="s">
                   <Heading as="h3" variant="heading-strong-m" marginBottom="s">
                     {faq.question}
@@ -509,9 +555,9 @@ export default function Home() {
 
       {/* Contact Info Section */}
       <ScrollReveal direction="up" distance={40} delay={0}>
-        <Column fillWidth gap="m" marginBottom="l">
+        <Column fillWidth gap="l" marginBottom="xl">
           <ScrollReveal direction="fade" delay={100}>
-            <Column fillWidth horizontal="center" gap="s" marginBottom="l">
+            <Column fillWidth horizontal="center" gap="s" marginBottom="xl">
               <Heading as="h2" variant="display-strong-s" align="center">
                 Get In Touch
               </Heading>
@@ -520,9 +566,9 @@ export default function Home() {
               </Text>
             </Column>
           </ScrollReveal>
-          <Row fillWidth gap="l" wrap horizontal="center" s={{ direction: "column", gap: "m" }}>
-            <ScrollReveal direction="left" distance={30} delay={0}>
-              <Column padding="l" border="neutral-alpha-weak" radius="m" gap="m" align="center" minWidth={200}>
+          <Row fillWidth gap="m" wrap horizontal="center" s={{ direction: "column", gap: "m" }} className="services-cards-row">
+            <ScrollReveal direction="up" distance={30} delay={0}>
+              <Column flex={1} padding="l" border="neutral-alpha-weak" radius="m" gap="m" align="center" minWidth={200} style={{ minWidth: "200px", maxWidth: "100%" }} className="service-card">
                 <Icon name="email" size="l" onBackground="brand-weak" />
                 <Heading as="h3" variant="heading-strong-m" align="center">
                   Email Us
@@ -536,7 +582,7 @@ export default function Home() {
               </Column>
             </ScrollReveal>
             <ScrollReveal direction="up" distance={30} delay={150}>
-              <Column padding="l" border="neutral-alpha-weak" radius="m" gap="m" align="center" minWidth={200}>
+              <Column flex={1} padding="l" border="neutral-alpha-weak" radius="m" gap="m" align="center" minWidth={200} style={{ minWidth: "200px", maxWidth: "100%" }} className="service-card">
                 <Icon name="calendar" size="l" onBackground="brand-weak" />
                 <Heading as="h3" variant="heading-strong-m" align="center">
                   Schedule a Call
@@ -549,8 +595,8 @@ export default function Home() {
                 </Button>
               </Column>
             </ScrollReveal>
-            <ScrollReveal direction="right" distance={30} delay={300}>
-              <Column padding="l" border="neutral-alpha-weak" radius="m" gap="m" align="center" minWidth={200}>
+            <ScrollReveal direction="up" distance={30} delay={300}>
+              <Column flex={1} padding="l" border="neutral-alpha-weak" radius="m" gap="m" align="center" minWidth={200} style={{ minWidth: "200px", maxWidth: "100%" }} className="service-card">
                 <Icon name="rocket" size="l" onBackground="brand-weak" />
                 <Heading as="h3" variant="heading-strong-m" align="center">
                   Start a Project
